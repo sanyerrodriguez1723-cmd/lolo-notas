@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>LoloNotas</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- Toggle Dark Mode -->
+  <button id="themeToggle" class="theme-toggle">🌙</button>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h1>Notas</h1>
+      <button class="tag blue" data-color="blue">Trabajo</button>
+      <button class="tag green" data-color="green">Personal</button>
+      <button class="tag purple" data-color="purple">Ideas</button>
+      <button class="tag red" data-color="red">Urgente</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <textarea id="noteInput" placeholder="Escribe tu nota aquí..."></textarea>
+
+      <div class="controls">
+        <input type="color" id="colorInput" value="#f5f6fa">
+
+        <select id="priorityInput">
+          <option value="alta">🔴 Alta</option>
+          <option value="media">🟡 Media</option>
+          <option value="baja">🟢 Baja</option>
+        </select>
+
+        <button onclick="addNote()" class="save">Guardar nota</button>
+      </div>
+
+      <div class="backup-actions">
+        <button onclick="exportNotes()">⬇️ Exportar</button>
+
+        <label class="import-btn">
+          ⬆️ Importar
+          <input type="file" accept=".json" onchange="importNotes(event)" hidden />
+        </label>
+      </div>
+    </main>
+
+    <!-- LISTA DE NOTAS -->
+    <section class="notes-list">
+      <ul id="notesList"></ul>
+    </section>
+
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <textarea id="modalText"></textarea>
+
+      <div class="modal-actions">
+        <button onclick="saveEdit()">Guardar</button>
+        <button class="danger" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+
+</body>
+</html>
+
